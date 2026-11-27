@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stand MOVPLAN B01</title>
+<meta name="description" content="Stand MOVPLAN B01: tour 360°, renders 2K e panoramas para download.">
+<meta property="og:title" content="Stand MOVPLAN B01">
+<meta property="og:image" content="img/thumbs/vista_20.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+<style>
+:root{
+  --bg:#070b1c; --panel:#0e1530; --line:#1f2a52; --fg:#eef1ff; --muted:#9aa5cf;
+  --azul:#2b55ff; --azul-claro:#5d8bff; --led:#7fd0ff; --wait:#f3b94d;
+  --f-disp:"Space Grotesk",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+img{max-width:100%}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding-block:32px 72px;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{font-family:var(--f-disp);text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(30px,5vw,50px);font-weight:700;line-height:1.05}
+h2{font-size:clamp(21px,2.6vw,28px);font-weight:600}
+.eyebrow{font-family:var(--f-disp);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--led)}
+.sub{color:var(--muted);max-width:62ch;margin:0}
+header{display:flex;flex-direction:column;gap:14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip b{color:var(--fg);font-weight:600}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:500;color:var(--fg);text-decoration:none;
+  background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;line-height:1.2}
+.btn:hover{border-color:var(--azul-claro)}
+.btn:focus-visible{outline:2px solid var(--led);outline-offset:2px}
+.btn.prim{background:var(--azul);border-color:var(--azul);font-size:15px;padding:12px 20px;font-weight:600}
+.btn.prim:hover{background:var(--azul-claro);border-color:var(--azul-claro)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn.sm{font-size:13px;padding:6px 10px}
+nav.jump{display:flex;flex-wrap:wrap;gap:8px}
+nav.jump a{color:var(--muted);text-decoration:none;font-size:14px;padding:4px 2px;border-bottom:1px solid transparent}
+nav.jump a:hover{color:var(--fg);border-color:var(--azul-claro)}
+section{display:flex;flex-direction:column;gap:16px;scroll-margin-top:16px}
+.head{display:flex;flex-direction:column;gap:6px}
+.tour{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/9;max-width:100%}
+#pano{position:absolute;inset:0}
+.cenas{display:flex;flex-wrap:wrap;gap:6px}
+.cenas button.on{background:var(--azul);border-color:var(--azul)}
+.dica{font-size:13px;color:var(--muted);margin:0}
+.mud{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.mud div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.mud h3{font-size:16px;font-weight:600}
+.mud p{margin:0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.item{display:flex;flex-direction:column;gap:8px;min-width:0}
+.item .foto{all:unset;cursor:zoom-in;display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.item .foto:focus-visible{outline:2px solid var(--led);outline-offset:2px}
+.item .foto:hover{border-color:var(--azul-claro)}
+.item img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.item.pano img{aspect-ratio:2/1}
+.item.alto img{aspect-ratio:4/5;object-fit:contain;background:#eceef2}
+.linha{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.linha .nome{font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+.linha .bts{display:flex;gap:6px;flex-wrap:wrap}
+.det{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:24px;align-items:center}
+.dtxt{display:flex;flex-direction:column;gap:6px}.dtxt h3{font-size:18px}.dtxt p{margin:0;color:var(--muted)}
+@media (max-width:720px){.det{grid-template-columns:1fr}.tour{aspect-ratio:4/5}}
+.ar{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--wait);font-weight:500}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--wait)}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:20px}
+/* visualizador */
+#lb{position:fixed;inset:0;z-index:50;background:rgba(3,5,14,.95);display:flex;flex-direction:column;
+  padding:calc(12px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));gap:10px}
+#lb .topo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#lb h2{font-size:18px}
+#lb .palco{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
+#lb .palco img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+#lb .seta{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;padding:0;justify-content:center;background:rgba(14,21,48,.8)}
+#lb .seta.e{left:4px}#lb .seta.d{right:4px}
+body.trava{overflow:hidden}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="eyebrow">Revisão 26/11/2026</span>
+  <h1>Stand MOVPLAN B01</h1>
+  <p class="sub">Stand modelado em 3D com os ajustes desta revisão. Luz, sombras e materiais saem do render, sem fotomontagem.</p>
+  <div class="meta">
+    <span class="chip"><b>15 × 9,9 m</b> de planta</span>
+    <span class="chip"><b>18</b> vistas em 2K (2560 × 1440)</span>
+    <span class="chip"><b>7</b> panoramas 360° em 4K</span>
+  </div>
+  <div class="acoes">
+    <a class="btn prim" href="MOVPLAN_B01_imagens.zip" download>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8m0 0 3.5-3.5M8 10 4.5 6.5M2.5 13.5h11"/></svg>
+      Baixar todas as imagens <span style="opacity:.75;font-weight:400">(ZIP, 20 MB)</span></a>
+  </div>
+  <nav class="jump" aria-label="Seções">
+    <a href="#tour">Tour 360°</a><a href="#vistas">Vistas</a><a href="#panoramas">Panoramas</a><a href="#ajustes">Ajustes</a><a href="#detalhes">Detalhes</a><a href="#ar">AR</a>
+  </nav>
+</header>
+
+<section id="tour">
+  <div class="head"><span class="eyebrow">Street view</span><h2>Tour 360° pelo stand</h2></div>
+  <div class="tour"><div id="pano"></div></div>
+  <div class="cenas" id="cenas"></div>
+  <p class="dica">Arraste para olhar em volta. Clique nas setas do chão ou nos botões para andar entre os pontos.</p>
+</section>
+
+<section id="vistas">
+  <div class="head"><span class="eyebrow">Renders finais</span><h2>Vistas em 2K</h2></div>
+  <div class="grid" id="gVistas"></div>
+</section>
+
+<section id="panoramas">
+  <div class="head"><span class="eyebrow">Equirretangular 4096 × 2048</span><h2>Panoramas 360°</h2>
+  <p class="sub">Os mesmos pontos do tour, em arquivo para usar em qualquer visualizador 360°.</p></div>
+  <div class="grid" id="gPanos"></div>
+</section>
+
+<section id="ajustes">
+  <div class="head"><span class="eyebrow">Revisão</span><h2>Ajustes desta revisão</h2></div>
+  <div class="mud">
+    <div><h3>Bar recuado e limpo</h3><p>Balcão recuado e sem utensílios em cima.</p></div>
+    <div><h3>Tapetes na cor da arte</h3><p>Cada tapete acompanha a cor da arte da face do totem voltada para ele.</p></div>
+    <div><h3>Jardineira de verdade</h3><p>Jardineira real com plantas à frente de cada face dos totens.</p></div>
+    <div><h3>Santos Dumont só na arte preta</h3><p>A parede Santos Dumont leva somente a arte preta.</p></div>
+    <div><h3>Totens com frente e verso opostos</h3><p>Totem esquerdo: azul na frente, verde atrás. Totem direito: rosa na frente, preto atrás.</p></div>
+    <div><h3>Rampa de acessibilidade</h3><p>Rampa no piso para acesso de cadeirante, com perfil de LED na borda.</p></div>
+  </div>
+</section>
+
+<section id="detalhes">
+  <div class="head"><span class="eyebrow">Mobiliário</span><h2>Detalhes modelados</h2></div>
+  <div class="det">
+    <div class="item alto" id="iCadeira"></div>
+    <div class="dtxt"><h3>Cadeira universitária azul</h3><p>Estrutura em tubo de aço preto, assento e encosto estofados em tecido azul, prancheta à esquerda e porta-livros aramado. São 10 cadeiras no auditório, em 2 fileiras de 5.</p></div>
+  </div>
+</section>
+
+<section id="ar">
+  <div class="head"><span class="eyebrow">Realidade aumentada</span><h2>Stand em tamanho real no celular</h2></div>
+  <div class="ar">
+    <span class="status">Em produção</span>
+    <p class="sub">O AR está sendo gerado com a luz do render gravada nas texturas, para o stand aparecer no celular com a mesma iluminação e as mesmas sombras. O link entra aqui assim que ficar pronto.</p>
+  </div>
+</section>
+
+<footer>75 LAB · Stand MOVPLAN B01 · 15 × 9,9 m</footer>
+</div>
+
+<div id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbt">
+  <div class="topo">
+    <h2 id="lbt">Imagem</h2>
+    <div class="linha"><div class="bts">
+      <a class="btn" id="lbBaixar" href="#" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8m0 0 3.5-3.5M8 10 4.5 6.5M2.5 13.5h11"/></svg>Baixar</a>
+      <button type="button" class="btn" id="lbFechar">Fechar</button>
+    </div></div>
+  </div>
+  <div class="palco">
+    <img id="lbImg" alt="">
+    <button type="button" class="btn seta e" id="lbAnt" aria-label="Anterior">←</button>
+    <button type="button" class="btn seta d" id="lbProx" aria-label="Próxima">→</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+<script>
+const cfg={"default": {"firstScene": "p1_frente", "sceneFadeDuration": 900, "autoLoad": true, "compass": false, "showControls": true}, "scenes": {"p1_frente": {"title": "Frente do stand", "type": "equirectangular", "panorama": "img/360/MOVPLAN_B01_360_p1_frente.jpg", "hfov": 100, "yaw": 0, "pitch": -5, "hotSpots": [{"pitch": -20.2, "yaw": -36.6, "type": "scene", "text": "Entrada", "sceneId": "p2_entrada"}, {"pitch": -11.9, "yaw": -36.4, "type": "scene", "text": "Lounge", "sceneId": "p3_lounge"}, {"pitch": -13.8, "yaw": 0.9, "type": "scene", "text": "Bar", "sceneId": "p4_bar"}, {"pitch": -13.3, "yaw": 25.4, "type": "scene", "text": "Lousa digital", "sceneId": "p5_totem_dir"}, {"pitch": -8.3, "yaw": 34.3, "type": "scene", "text": "Auditório", "sceneId": "p6_auditorio"}, {"pitch": -8.1, "yaw": -20.4, "type": "scene", "text": "Sala Kinebi", "sceneId": "p7_kinebi"}]}, "p2_entrada": {"title": "Entrada", "type": "equirectangular", "panorama": "img/360/MOVPLAN_B01_360_p2_entrada.jpg", "hfov": 100, "yaw": 0, "pitch": -5, "hotSpots": [{"pitch": -20.2, "yaw": 143.4, "type": "scene", "text": "Frente do stand", "sceneId": "p1_frente"}, {"pitch": -26.4, "yaw": -36.2, "type": "scene", "text": "Lounge", "sceneId": "p3_lounge"}, {"pitch": -21.6, "yaw": 42.0, "type": "scene", "text": "Bar", "sceneId": "p4_bar"}, {"pitch": -14.7, "yaw": 64.7, "type": "scene", "text": "Lousa digital", "sceneId": "p5_totem_dir"}, {"pitch": -12.7, "yaw": -10.5, "type": "scene", "text": "Sala Kinebi", "sceneId": "p7_kinebi"}]}, "p3_lounge": {"title": "Lounge", "type": "equirectangular", "panorama": "img/360/MOVPLAN_B01_360_p3_lounge.jpg", "hfov": 100, "yaw": 0, "pitch": -5, "hotSpots": [{"pitch": -11.9, "yaw": 143.6, "type": "scene", "text": "Frente do stand", "sceneId": "p1_frente"}, {"pitch": -26.4, "yaw": 143.8, "type": "scene", "text": "Entrada", "sceneId": "p2_entrada"}, {"pitch": -19.1, "yaw": 85.0, "type": "scene", "text": "Bar", "sceneId": "p4_bar"}, {"pitch": -12.2, "yaw": 90.0, "type": "scene", "text": "Lousa digital", "sceneId": "p5_totem_dir"}, {"pitch": -19.8, "yaw": 7.8, "type": "scene", "text": "Sala Kinebi", "sceneId": "p7_kinebi"}]}, "p4_bar": {"title": "Bar", "type": "equirectangular", "panorama": "img/360/MOVPLAN_B01_360_p4_bar.jpg", "hfov": 100, "yaw": 0, "pitch": -5, "hotSpots": [{"pitch": -13.8, "yaw": -179.1, "type": "scene", "text": "Frente do stand", "sceneId": "p1_frente"}, {"pitch": -21.6, "yaw": -138.0, "type": "scene", "text": "Entrada", "sceneId": "p2_entrada"}, {"pitch": -19.1, "yaw": -95.0, "type": "scene", "text": "Lounge", "sceneId": "p3_lounge"}, {"pitch": -29.5, "yaw": 98.1, "type": "scene", "text": "Lousa digital", "sceneId": "p5_totem_dir"}, {"pitch": -13.6, "yaw": 66.9, "type": "scene", "text": "Auditório", "sceneId": "p6_auditorio"}, {"pitch": -15.8, "yaw": -45.0, "type": "scene", "text": "Sala Kinebi", "sceneId": "p7_kinebi"}]}, "p5_totem_dir": {"title": "Lousa digital", "type": "equirectangular", "panorama": "img/360/MOVPLAN_B01_360_p5_totem_dir.jpg", "hfov": 100, "yaw": 0, "pitch": -5, "hotSpots": [{"pitch": -13.3, "yaw": -154.6, "type": "scene", "text": "Frente do stand", "sceneId": "p1_frente"}, {"pitch": -14.7, "yaw": -115.3, "type": "scene", "text": "Entrada", "sceneId": "p2_entrada"}, {"pitch": -12.2, "yaw": -90.0, "type": "scene", "text": "Lounge", "sceneId": "p3_lounge"}, {"pitch": -29.5, "yaw": -81.9, "type": "scene", "text": "Bar", "sceneId": "p4_bar"}, {"pitch": -19.7, "yaw": 47.7, "type": "scene", "text": "Auditório", "sceneId": "p6_auditorio"}]}, "p6_auditorio": {"title": "Auditório", "type": "equirectangular", "panorama": "img/360/MOVPLAN_B01_360_p6_auditorio.jpg", "hfov": 100, "yaw": 0, "pitch": -5, "hotSpots": [{"pitch": -8.3, "yaw": -145.7, "type": "scene", "text": "Frente do stand", "sceneId": "p1_frente"}, {"pitch": -13.6, "yaw": -113.1, "type": "scene", "text": "Bar", "sceneId": "p4_bar"}, {"pitch": -19.7, "yaw": -132.3, "type": "scene", "text": "Lousa digital", "sceneId": "p5_totem_dir"}]}, "p7_kinebi": {"title": "Sala Kinebi", "type": "equirectangular", "panorama": "img/360/MOVPLAN_B01_360_p7_kinebi.jpg", "hfov": 100, "yaw": 0, "pitch": -5, "hotSpots": [{"pitch": -8.1, "yaw": 159.6, "type": "scene", "text": "Frente do stand", "sceneId": "p1_frente"}, {"pitch": -12.7, "yaw": 169.5, "type": "scene", "text": "Entrada", "sceneId": "p2_entrada"}, {"pitch": -19.8, "yaw": -172.2, "type": "scene", "text": "Lounge", "sceneId": "p3_lounge"}, {"pitch": -15.8, "yaw": 135.0, "type": "scene", "text": "Bar", "sceneId": "p4_bar"}]}}};
+const viewer=pannellum.viewer('pano',cfg);
+const cenas=document.getElementById('cenas');
+for(const [id,s] of Object.entries(cfg.scenes)){const b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=s.title;b.dataset.id=id;b.onclick=()=>viewer.loadScene(id);cenas.appendChild(b);}
+function mark(){const c=viewer.getScene();for(const b of cenas.children)b.classList.toggle('on',b.dataset.id===c);}
+viewer.on('scenechange',mark);viewer.on('load',mark);
+
+const ICO_EXP='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg>';
+const ICO_DL='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8m0 0 3.5-3.5M8 10 4.5 6.5M2.5 13.5h11"/></svg>';
+const LISTA=[];
+function item(alvo,{full,thumb,nome,cls='',extra=''}){
+  const i=LISTA.length;LISTA.push({full,nome});
+  const d=document.createElement('div');d.className='item '+cls;
+  const arq=full.split('/').pop();
+  d.innerHTML=`<button type="button" class="foto" aria-label="Expandir ${nome}"><img src="${thumb}" alt="${nome}" loading="lazy" decoding="async"></button>
+  <div class="linha"><span class="nome">${nome}</span><div class="bts">${extra}
+  <button type="button" class="btn sm exp">${ICO_EXP}Expandir</button>
+  <a class="btn sm" href="${full}" download="${arq}">${ICO_DL}Baixar</a></div></div>`;
+  d.querySelector('.foto').onclick=()=>abrir(i);d.querySelector('.exp').onclick=()=>abrir(i);
+  (typeof alvo==='string'?document.getElementById(alvo):alvo).appendChild(d);return d;}
+const VS=['01','02','04','05','10','11','12','13','14','17','19','20','21','24','25','26','27','28'];
+const NOME={'17':'bar','19':'elevação frontal'};
+VS.forEach(v=>item('gVistas',{full:`img/vistas/MOVPLAN_B01_vista_${v}.jpg`,thumb:`img/thumbs/vista_${v}.jpg`,nome:`Vista ${v}${NOME[v]?' · '+NOME[v]:''}`}));
+for(const [id,s] of Object.entries(cfg.scenes)){
+  const d=item('gPanos',{full:`img/360/MOVPLAN_B01_360_${id}.jpg`,thumb:`img/thumbs/360_${id}.jpg`,nome:`360° · ${s.title}`,cls:'pano',
+    extra:`<button type="button" class="btn sm vt">Ver no tour</button>`});
+  d.querySelector('.vt').onclick=()=>{viewer.loadScene(id);document.getElementById('tour').scrollIntoView({behavior:'smooth'});};}
+item('iCadeira',{full:'img/detalhes/MOVPLAN_B01_cadeira_auditorio.jpg',thumb:'img/thumbs/cadeira.jpg',nome:'Cadeira do auditório'});
+
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbB=document.getElementById('lbBaixar');
+let atual=0,origemFoco=null;
+function abrir(i){atual=(i+LISTA.length)%LISTA.length;const it=LISTA[atual];
+  lbImg.src=it.full;lbImg.alt=it.nome;document.getElementById('lbt').textContent=it.nome;
+  lbB.href=it.full;lbB.setAttribute('download',it.full.split('/').pop());
+  if(lb.hidden){origemFoco=document.activeElement;lb.hidden=false;document.body.classList.add('trava');document.getElementById('lbFechar').focus();}}
+function fechar(){lb.hidden=true;lbImg.removeAttribute('src');document.body.classList.remove('trava');origemFoco&&origemFoco.focus();}
+document.getElementById('lbFechar').onclick=fechar;
+document.getElementById('lbAnt').onclick=()=>abrir(atual-1);
+document.getElementById('lbProx').onclick=()=>abrir(atual+1);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('palco'))fechar();});
+document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')fechar();if(e.key==='ArrowLeft')abrir(atual-1);if(e.key==='ArrowRight')abrir(atual+1);});
+</script>
+</body>
+</html>
